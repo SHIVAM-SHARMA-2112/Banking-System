@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Next-Gen Banking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body style="background: var(--bg-primary); color: #e0e6ed;">
+    <!-- Particle Background -->
+    <canvas id="particles-js" class="particles-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="10" fill="url(#brandGradient)"/>
+                    <path d="M20 8L28 14V26L20 32L12 26V14L20 8Z" stroke="#0a0f1c" stroke-width="2" fill="none"/>
+                    <path d="M20 20L28 14" stroke="#0a0f1c" stroke-width="2"/>
+                    <path d="M20 20L12 14" stroke="#0a0f1c" stroke-width="2"/>
+                    <defs>
+                        <linearGradient id="brandGradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#00d4ff"/>
+                            <stop offset="100%" stop-color="#7b2cbf"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="display-gradient">SecureBank</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a href="index.html" class="btn btn-primary magnetic-btn">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            <span>Login</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-vh-100 d-flex align-items-center justify-content-center position-relative"
+             style="padding-top: 100px;">
+        <div class="container position-relative z-2">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-6">
+                    <div class="hero-content animate-fade-in-up">
+                        <div class="badge bg-transparent text-accent-primary border border-accent-primary mb-4 px-3 py-2"
+                             style="border-color: rgba(0, 212, 255, 0.3); color: var(--accent-primary);">
+                            <i class="bi bi-shield-check-fill me-2"></i>
+                            Next-Generation Banking Platform
+                        </div>
+
+                        <h1 class="display-4 fw-bold mb-4">
+                            <span class="text-white">The Future of</span>
+                            <br>
+                            <span class="display-gradient" style="font-size: 3.5rem;">
+                                Financial Freedom
+                            </span>
+                        </h1>
+
+                        <p class="lead mb-5 text-secondary" style="font-size: 1.2rem; max-width: 600px;">
+                            Experience unparalleled security with our cutting-edge banking platform.
+                            Advanced encryption, real-time transactions, and intelligent analytics.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mb-5">
+                            <a href="index.html" class="btn btn-primary btn-lg magnetic-btn">
+                                <i class="bi bi-rocket-takeoff-fill"></i>
+                                Get Started
+                            </a>
+                            <a href="#services" class="btn btn-ghost btn-lg magnetic-btn">
+                                <i class="bi bi-play-circle"></i>
+                                Explore Features
+                            </a>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="row g-4">
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <div class="display-5 fw-bold text-accent-primary mb-1">10M+</div>
+                                    <div class="text-muted small">Active Users</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <div class="display-5 fw-bold text-accent-primary mb-1">$5B+</div>
+                                    <div class="text-muted small">Transactions</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <div class="display-5 fw-bold text-accent-primary mb-1">99.99%</div>
+                                    <div class="text-muted small">Uptime</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="position-relative animate-float" style="animation-duration: 6s;">
+                        <svg width="100%" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 3D Card Stack -->
+                            <defs>
+                                <linearGradient id="cardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.9" />
+                                    <stop offset="100%" style="stop-color:#7b2cbf;stop-opacity:0.9" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <g filter="url(#glow)">
+                                <!-- Card 1 (back) -->
+                                <rect x="120" y="80" width="260" height="160" rx="20"
+                                      fill="rgba(0, 212, 255, 0.1)" stroke="rgba(0, 212, 255, 0.3)" stroke-width="2"
+                                      transform="rotate(-5 250 160)"/>
+
+                                <!-- Card 2 (middle) -->
+                                <rect x="140" y="100" width="260" height="160" rx="20"
+                                      fill="rgba(123, 44, 191, 0.1)" stroke="rgba(123, 44, 191, 0.3)" stroke-width="2"
+                                      transform="rotate(0 250 180)"/>
+
+                                <!-- Card 3 (front) -->
+                                <rect x="160" y="120" width="260" height="160" rx="20"
+                                      fill="url(#cardGradient)" opacity="0.9"/>
+
+                                <!-- Card content -->
+                                <text x="250" y="170" text-anchor="middle" fill="white" font-size="24" font-weight="700">
+                                    SecureBank
+                                </text>
+                                <text x="250" y="200" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="14">
+                                    •••• •••• •••• ••••
+                                </text>
+                                <text x="250" y="240" text-anchor="middle" fill="white" font-size="28" font-weight="700">
+                                    $<tspan fill="var(--accent-glow)">25,847.50</tspan>
+                                </text>
+                            </g>
+
+                            <!-- Floating elements -->
+                            <circle cx="100" cy="150" r="40" fill="rgba(0, 212, 255, 0.1)" class="animate-pulse"/>
+                            <circle cx="400" cy="300" r="30" fill="rgba(123, 44, 191, 0.1)" class="animate-pulse" style="animation-delay: 1s;"/>
+
+                            <!-- Checkmark -->
+                            <path d="M380 350 L420 390 L460 340" stroke="var(--accent-glow)" stroke-width="4"
+                                  fill="none" stroke-linecap="round" stroke-linejoin="round"
+                                  class="animate-draw" stroke-dasharray="100" stroke-dashoffset="100">
+                                <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" fill="freeze"/>
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 position-relative">
+        <div class="container py-5">
+            <div class="text-center mb-5 animate-fade-in">
+                <h2 class="display-5 fw-bold mb-3">
+                    <span class="text-white">Premium </span>
+                    <span class="display-gradient">Services</span>
+                </h2>
+                <p class="text-secondary">Everything you need for modern banking</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 animate-fade-in-up stagger-1">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <div class="d-inline-flex p-3 rounded-circle"
+                                     style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 44, 191, 0.2));">
+                                    <i class="bi bi-wallet2 display-6 text-accent-primary"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title">Account Management</h5>
+                            <p class="card-text text-muted small">Real-time balance tracking, transaction history, and account insights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 animate-fade-in-up stagger-2">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <div class="d-inline-flex p-3 rounded-circle"
+                                     style="background: linear-gradient(135deg, rgba(0, 184, 148, 0.2), rgba(0, 206, 201, 0.2));">
+                                    <i class="bi bi-lightning-charge display-6" style="color: #00b894;"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title">Instant Transfers</h5>
+                            <p class="card-text text-muted small">Secure PIN-verified transfers with real-time processing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 animate-fade-in-up stagger-3">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <div class="d-inline-flex p-3 rounded-circle"
+                                     style="background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(225, 112, 85, 0.2));">
+                                    <i class="bi bi-shield-lock display-6" style="color: #e74c3c;"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title">Military Security</h5>
+                            <p class="card-text text-muted small">PBKDF2 hashing, CSRF protection, encrypted sessions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 animate-fade-in-up stagger-4">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <div class="d-inline-flex p-3 rounded-circle"
+                                     style="background: linear-gradient(135deg, rgba(243, 156, 18, 0.2), rgba(241, 196, 15, 0.2));">
+                                    <i class="bi bi-graph-up-arrow display-6" style="color: #f39c12;"></i>
+                                </div>
+                            </div>
+                            <h5 class="card-title">Smart Analytics</h5>
+                            <p class="card-text text-muted small">Track spending, set budgets, and get financial insights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-strong py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted small">
+                        &copy; 2025 SecureBank. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-end gap-3">
+                        <a href="#" class="text-muted text-decoration-none small">Privacy</a>
+                        <a href="#" class="text-muted text-decoration-none small">Terms</a>
+                        <a href="#" class="text-muted text-decoration-none small">Security</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // OPTIMIZED Particle System - Smooth 60fps
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d', { alpha: false }); // Optimize for no transparency
+
+        let width, height;
+        const particles = [];
+        const particleCount = 40; // Further reduced for smooth performance
+        const connectionDistance = 80; // Reduced for better performance
+        let mouse = { x: null, y: null };
+        let frameCount = 0;
+
+        // Pre-compute color for better performance
+        const particleColor = 'rgba(0, 212, 255, 0.6)';
+        const connectionColor = 'rgba(0, 212, 255, 0.15)';
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 1;
+                this.vx = (Math.random() - 0.5) * 0.8; // Slower, smoother movement
+                this.vy = (Math.random() - 0.5) * 0.8;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges (smoother than wrap-around)
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // Clamp to bounds
+                this.x = Math.max(0, Math.min(width, this.x));
+                this.y = Math.max(0, Math.min(height, this.y));
+
+                // Gentle mouse repulsion
+                if (mouse.x != null) {
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const distSq = dx * dx + dy * dy;
+                    const minDist = 80 * 80;
+
+                    if (distSq < minDist && distSq > 0) {
+                        const dist = Math.sqrt(distSq);
+                        const force = (80 - dist) / 80 * 0.02;
+                        this.vx += (dx / dist) * force;
+                        this.vy += (dy / dist) * force;
+                    }
+                }
+
+                // Speed limit to prevent runaway
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > 1.5) {
+                    this.vx = (this.vx / speed) * 1.5;
+                    this.vy = (this.vy / speed) * 1.5;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = particleColor;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+
+            // Fill background once
+            ctx.fillStyle = '#0a0f1c';
+            ctx.fillRect(0, 0, width, height);
+
+            particles.length = 0;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawConnections() {
+            // Only draw connections every other frame for performance
+            if (frameCount % 2 !== 0) return;
+
+            ctx.strokeStyle = connectionColor;
+            ctx.lineWidth = 1;
+
+            // Use squared distance to avoid Math.sqrt in inner loop
+            const maxDistSq = connectionDistance * connectionDistance;
+
+            for (let i = 0; i < particles.length; i++) {
+                const p1 = particles[i];
+                // Only check a subset of particles (optimization)
+                for (let j = i + 1; j < Math.min(i + 8, particles.length); j++) {
+                    const p2 = particles[j];
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const distSq = dx * dx + dy * dy;
+
+                    if (distSq < maxDistSq) {
+                        const opacity = (1 - distSq / maxDistSq) * 0.2;
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${opacity})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        let lastTime = 0;
+        function animate(currentTime) {
+            // Cap at 60fps if needed, but usually requestAnimationFrame handles this
+
+            // Clear canvas (simple clear - no trail effect)
+            ctx.fillStyle = '#0a0f1c';
+            ctx.fillRect(0, 0, width, height);
+
+            // Update and draw particles
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw connections (optimized)
+            drawConnections();
+
+            frameCount++;
+            requestAnimationFrame(animate);
+        }
+
+        // Direct mouse tracking (no setInterval)
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // Resize with debounce
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                ctx.fillStyle = '#0a0f1c';
+                ctx.fillRect(0, 0, width, height);
+            }, 150);
+        });
+
+        // Check for mobile devices OR reduced motion preference
+        const isMobile = window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Initialize and start (only if not mobile or reduced motion)
+        if (!isMobile && !prefersReducedMotion) {
+            init();
+            requestAnimationFrame(animate);
+        } else if (prefersReducedMotion) {
+            // For reduced motion, show just a simple static background
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            ctx.fillStyle = '#0a0f1c';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        } else {
+            // Mobile: hide canvas completely via CSS
+            canvas.style.display = 'none';
+        }
+
+        // Navbar scroll effect with requestAnimationFrame throttling
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const navbar = document.querySelector('.navbar');
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations (already efficient)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px' // Trigger slightly before fully in view
+        });
+
+        document.querySelectorAll('.card, .portal-card, .stat-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

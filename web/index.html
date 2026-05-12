@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Modern Banking Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        /* Hero Section - Full viewport */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Masthead / Header */
+        .masthead {
+            padding: 1.5rem 0;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .masthead .navbar-brand {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .masthead .navbar-brand svg {
+            width: 45px;
+            height: 45px;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Main Content - Takes remaining space */
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            will-change: opacity, transform;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            will-change: opacity, transform;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* Stats bar before portal cards */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            will-change: opacity, transform;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            will-change: transform;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        /* Portal Cards */
+        .portal-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            max-width: 1000px;
+            will-change: opacity, transform;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .portal-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            will-change: transform;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-neon, linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)));
+        }
+
+        .portal-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-primary);
+        }
+
+        .portal-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.75rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 12px 36px rgba(13, 110, 253, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .portal-card:hover .portal-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .portal-card.admin .portal-icon {
+            background: linear-gradient(135deg, #dc3545, #c0392b);
+            box-shadow: 0 12px 36px rgba(220, 53, 69, 0.3);
+        }
+
+        .portal-card h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .portal-card p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .portal-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--accent-primary);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .portal-card:hover .portal-cta {
+            gap: 14px;
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .portal-card.admin .portal-cta:hover {
+            background: linear-gradient(135deg, #dc3545, #c0392b);
+            border-color: transparent;
+        }
+
+        /* Security Badge */
+        .security-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            will-change: opacity;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+
+        .security-badge i {
+            color: var(--accent-success);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .portal-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .portal-card {
+                max-width: 100%;
+                padding: 2rem 1.5rem;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stat-item {
+                width: 100%;
+            }
+
+            .masthead .tagline {
+                display: none !important;
+            }
+        }
+
+        /* Canvas gradient overlay for depth */
+        .particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Gradient overlay on canvas for theme support */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, var(--bg-primary) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Subtle animated gradient background for particles */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-gradient {
+            background: linear-gradient(-45deg, #0a0f1c, #141b2d, #1e2749, #0a0f1c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        /* Animations - GPU optimized */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translate3d(0, -30px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 30px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <canvas id="particles-js" class="particles-canvas"></canvas>
+    <div class="particles-overlay"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <!-- Masthead -->
+        <header class="masthead">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid px-4">
+                    <a class="navbar-brand" href="#">
+                        <svg width="45" height="45" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="url(#logoGradient)"/>
+                            <path d="M20 8L28 14V26L20 32L12 26V14L20 8Z" stroke="white" stroke-width="2" fill="none"/>
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="var(--accent-primary)"/>
+                                    <stop offset="100%" stop-color="var(--accent-secondary)"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="display-gradient">SecureBank</span>
+                    </a>
+                    <span class="tagline d-none d-md-inline-flex">Enterprise-Grade Security</span>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <div class="hero-content">
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">256-bit</span>
+                    <span class="stat-label">SSL Encryption</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">&lt;1ms</span>
+                    <span class="stat-label">Response Time</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="hero-title">SecureBank Portal</h1>
+            <p class="hero-subtitle">Choose your portal to continue</p>
+
+            <!-- Portal Cards -->
+            <div class="portal-cards">
+                <!-- Admin Portal -->
+                <a href="Admin.html" class="portal-card admin">
+                    <div class="portal-icon">
+                        <i class="bi bi-person-gear"></i>
+                    </div>
+                    <h3>Admin Portal</h3>
+                    <p>Manage users, accounts, and system settings with full administrative control and audit logging.</p>
+                    <span class="portal-cta">
+                        Access Admin <i class="bi bi-arrow-right-circle"></i>
+                    </span>
+                </a>
+
+                <!-- User Portal -->
+                <a href="User.html" class="portal-card">
+                    <div class="portal-icon">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h3>User Portal</h3>
+                    <p>Check balances, make deposits, withdrawals, transfers, and manage your account securely.</p>
+                    <span class="portal-cta">
+                        Access User <i class="bi bi-arrow-right-circle"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <i class="bi bi-shield-check-fill"></i>
+            <span>Bank-Grade Security · End-to-End Encryption</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // OPTIMIZED Particle System - Smooth 60fps
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        let width, height;
+        const particles = [];
+        const particleCount = 40; // Optimized for smooth performance
+        const connectionDistance = 80;
+        let mouse = { x: null, y: null };
+        let frameCount = 0;
+
+        // Blue neon color scheme to match theme
+        const particleColor = 'rgba(0, 212, 255, 0.6)';
+        const connectionColor = 'rgba(0, 212, 255, 0.15)';
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 1;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // Clamp to bounds
+                this.x = Math.max(0, Math.min(width, this.x));
+                this.y = Math.max(0, Math.min(height, this.y));
+
+                // Gentle mouse repulsion
+                if (mouse.x != null) {
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const distSq = dx * dx + dy * dy;
+                    const minDist = 80 * 80;
+
+                    if (distSq < minDist && distSq > 0) {
+                        const dist = Math.sqrt(distSq);
+                        const force = (80 - dist) / 80 * 0.02;
+                        this.vx += (dx / dist) * force;
+                        this.vy += (dy / dist) * force;
+                    }
+                }
+
+                // Speed limit
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > 1.5) {
+                    this.vx = (this.vx / speed) * 1.5;
+                    this.vy = (this.vy / speed) * 1.5;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = particleColor;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+
+            // Fill background
+            ctx.fillStyle = '#0a0f1c';
+            ctx.fillRect(0, 0, width, height);
+
+            particles.length = 0;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawConnections() {
+            // Only draw connections every other frame
+            if (frameCount % 2 !== 0) return;
+
+            ctx.strokeStyle = connectionColor;
+            ctx.lineWidth = 1;
+
+            const maxDistSq = connectionDistance * connectionDistance;
+
+            for (let i = 0; i < particles.length; i++) {
+                const p1 = particles[i];
+                // Check only nearby particles
+                for (let j = i + 1; j < Math.min(i + 8, particles.length); j++) {
+                    const p2 = particles[j];
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const distSq = dx * dx + dy * dy;
+
+                    if (distSq < maxDistSq) {
+                        const opacity = (1 - distSq / maxDistSq) * 0.2;
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${opacity})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        let lastTime = 0;
+        function animate(currentTime) {
+            // Clear canvas
+            ctx.fillStyle = '#0a0f1c';
+            ctx.fillRect(0, 0, width, height);
+
+            // Update and draw particles
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw connections (optimized)
+            drawConnections();
+
+            frameCount++;
+            requestAnimationFrame(animate);
+        }
+
+        // Direct mouse tracking
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // Resize with debounce
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                ctx.fillStyle = '#0a0f1c';
+                ctx.fillRect(0, 0, width, height);
+            }, 150);
+        });
+
+        // Check for mobile devices OR reduced motion preference
+        const isMobile = window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Initialize and start (only if not mobile or reduced motion)
+        if (!isMobile && !prefersReducedMotion) {
+            init();
+            requestAnimationFrame(animate);
+        } else if (prefersReducedMotion) {
+            // For reduced motion, show just a simple static background
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            ctx.fillStyle = '#0a0f1c';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        } else {
+            // Mobile: hide canvas completely via CSS
+            canvas.style.display = 'none';
+        }
+
+        // Navbar scroll effect with requestAnimationFrame throttling
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const navbar = document.querySelector('.navbar');
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.card, .portal-card, .stat-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
